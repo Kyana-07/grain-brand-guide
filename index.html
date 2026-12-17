@@ -67,5 +67,16 @@
 <section class="slide"><img src="slides/34.jpg" width="2880" height="1888" loading="lazy" decoding="async" alt="Logo grain"></section>
 </main>
 <footer>grain — Boulangerie de levain naturel et café de quartier · Cahier des normes graphiques</footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.slide:not(.cover) img');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('reveal-on');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  },{threshold:0.15,rootMargin:'0px 0px -5% 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>

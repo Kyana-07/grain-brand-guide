@@ -5,3 +5,19 @@ body{font-family:Quicksand,system-ui,sans-serif;background:var(--brun);color:var
 main{width:100%}
 .slide img{display:block;width:100%;height:auto}
 footer{text-align:center;padding:32px 16px;font-size:.9rem;opacity:.85}
+/* Couverture animée : le blé et le foin bougent comme dans le vent */
+.cover{position:relative;aspect-ratio:1440/944;background:#E0A557;overflow:hidden}
+.cover img{position:absolute;height:auto;display:block}
+.cover .ble{transform-origin:50% 100%;animation:vent var(--d) ease-in-out var(--delay) infinite alternate}
+.cover .foin{transform-origin:50% 100%;animation:souffle var(--d) ease-in-out var(--delay) infinite alternate}
+@keyframes vent{
+  0%{transform:rotate(calc(var(--a) * -0.4))}
+  60%{transform:rotate(var(--a))}
+  100%{transform:rotate(calc(var(--a) * 0.3))}
+}
+@keyframes souffle{
+  0%{transform:skewX(-2deg) scaleY(1)}
+  60%{transform:skewX(4deg) scaleY(.985)}
+  100%{transform:skewX(1deg) scaleY(1)}
+}
+@media (prefers-reduced-motion:reduce){.cover .ble,.cover .foin{animation:none}}

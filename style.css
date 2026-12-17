@@ -13,7 +13,7 @@ nav a:hover{background:rgba(255,255,255,.15)}
 main{max-width:1440px;margin:0 auto}
 .slide img{display:block;width:100%;height:auto}
 footer{text-align:center;padding:32px 16px;font-size:.9rem;opacity:.85}
-@media (max-width:1100px){
+@media (max-width:1320px){
  .menu{display:block}
  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--brun);padding:8px 16px 16px}
  nav.open{display:flex}
